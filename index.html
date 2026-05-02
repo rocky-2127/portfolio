@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Achyutha DM | Cinematic Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 20% 30%, #0a0c12, #030507);
+            color: #eef2ff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f1219; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #3b4b6e; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #5f7fbf; }
+
+        /* glass + neumorphism mix */
+        .glass-card {
+            background: rgba(15, 20, 30, 0.55);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(90, 140, 200, 0.2);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .neumorph {
+            background: #0e121c;
+            box-shadow: 8px 8px 16px #05070c, -6px -6px 12px #191e2c;
+            border-radius: 2rem;
+        }
+
+        /* navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 8, 15, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(72, 120, 200, 0.3);
+            transition: all 0.3s;
+        }
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #A5D8FF, #5c9eff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #ccddf8;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #6ea8fe;
+            border-bottom: 2px solid #6ea8fe;
+            padding-bottom: 4px;
+        }
+        /* progress bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: transparent;
+            z-index: 1001;
+        }
+        .progress-bar {
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #a855f7);
+            width: 0%;
+            transition: width 0.08s linear;
+        }
+        /* sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 6rem;
+            position: relative;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-badge {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #7f9fdf;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #7aa9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0.8rem 0;
+        }
+        .typewriter {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #c0d4ff;
+            border-right: 2px solid #5c9eff;
+            display: inline-block;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        .btn {
+            background: rgba(59,130,246,0.2);
+            border: 1px solid rgba(59,130,246,0.5);
+            padding: 0.8rem 1.8rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            transition: 0.25s;
+            display: inline-block;
+            margin-top: 2rem;
+            margin-right: 1rem;
+            color: white;
+            text-decoration: none;
+            backdrop-filter: blur(4px);
+        }
+        .btn-primary {
+            background: linear-gradient(145deg, #1e3a8a, #2563eb);
+            border: none;
+            box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(145deg, #2563eb, #3b82f6);
+            box-shadow: 0 15px 25px -8px #2563eb;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, #a855f7);
+        }
+        /* skill bars */
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+        .skill-name {
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+        .skill-bar-bg {
+            background: #1e2538;
+            border-radius: 20px;
+            height: 10px;
+            overflow: hidden;
+        }
+        .skill-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #c084fc);
+            border-radius: 20px;
+            transition: width 1.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        /* timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        .timeline-item {
+            margin-bottom: 2rem;
+            position: relative;
+            padding-left: 1.5rem;
+            border-left: 2px solid #3b82f6;
+        }
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            background: #3b82f6;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px #0f172a;
+        }
+        /* cards */
+        .project-grid, .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .project-card {
+            background: rgba(20, 28, 40, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 1.5rem;
+            border-radius: 1.8rem;
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            border: 1px solid rgba(80, 130, 200, 0.2);
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 40px -20px #1e2a5e;
+            border-color: #3b82f6;
+        }
+        .cert-card {
+            background: rgba(10, 16, 26, 0.7);
+            backdrop-filter: blur(4px);
+            padding: 1rem 1.5rem;
+            border-radius: 1.5rem;
+            transition: 0.2s;
+            text-align: center;
+        }
+        /* modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(12px);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background: #0f1420;
+            border-radius: 2rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid #3b82f6;
+        }
+        /* contact form */
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            background: #11161f;
+            border: 1px solid #2d3a55;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #1f2a40;
+        }
+        .social-icon {
+            font-size: 1.4rem;
+            margin: 0 0.6rem;
+            transition: 0.2s;
+            color: #9bb6e0;
+        }
+        .social-icon:hover { color: #3b82f6; transform: translateY(-3px); }
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #2563eb;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: 0.2s;
+            z-index: 99;
+        }
+        @media (max-width: 768px) {
+            .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .typewriter { font-size: 1.2rem; white-space: normal; }
+            section { padding: 3rem 1.5rem; }
+        }
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-container"><div class="progress-bar" id="scrollProgress"></div></div>
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="logo">ACHYUTHA DM</div>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#education" class="nav-link">Education</a></li>
+            <li><a href="#certifications" class="nav-link">Certifications</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">DATA SCIENTIST & AI ENTHUSIAST</div>
+        <h1>Achyutha DM</h1>
+        <div class="typewriter" id="typewriter">Data Analytics Engineer</div>
+        <p style="margin-top: 1.5rem; max-width: 600px; color: #b7c7f0;">Crafting intelligent insights from data | Machine Learning | Visual Storyteller</p>
+        <div>
+            <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Hire Me</a>
+            <a href="#projects" class="btn"><i class="fas fa-code-branch"></i> Projects</a>
+        </div>
+    </div>
+    <div style="flex:0.5; text-align:center;"><i class="fas fa-chart-line" style="font-size: 8rem; opacity: 0.2;"></i></div>
+</section>
+
+<!-- About -->
+<section id="about" class="fade-up glass-card" style="padding: 2rem 2rem; margin-bottom: 2rem;">
+    <h2 class="section-title">About Me</h2>
+    <p style="font-size: 1.1rem; line-height: 1.6;">I'm a B.E. Computer Science student at ATME College of Engineering, passionate about data-driven storytelling, Machine Learning, and Generative AI. With hands-on experience in data analytics, visualization, and backend tools, I strive to transform raw data into meaningful narratives. Known for teamwork, agile mindset, and solving real-world problems using Python, SQL, and BI tools.</p>
+    <div style="display: flex; gap: 1.5rem; margin-top: 1.5rem;">
+        <span><i class="fas fa-map-marker-alt"></i> Mysore, Karnataka 570008</span>
+        <span><i class="fas fa-envelope"></i> achyuthadmachchu@gmail.com</span>
+        <span><i class="fas fa-phone-alt"></i> 9606812676</span>
+    </div>
+</section>
+
+<!-- Skills with animated bars -->
+<section id="skills" class="fade-up">
+    <h2 class="section-title">Technical Arsenal</h2>
+    <div class="glass-card" style="padding: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div>
+            <div class="skill-item"><div class="skill-name">Python</div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88"></div></div></div>
+            <div class="skill-item"><div class="skill-name">SQL (MySQL, MongoDB)</div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85"></div></div></div>
+            <div class="skill-item"><div class="skill-name">Tableau & Power BI</div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90"></div></div></div>
+            <div class="skill-item"><div class="skill-name">Machine Learning</div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="78"></div></div></div>
+        </div>
+        <div>
+            <div class="skill-item"><div class="skill-name">C / R / Java</div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80"></div></div></div>
+            <div class="skill-item"><div class="skill-name">Exploratory Data Analysis</div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="86"></div></div></div>
+            <div class="skill-item"><div class="skill-name">Big Data Analytics</div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="74"></div></div></div>
+            <div class="skill-item"><div class="skill-name">GenAI Basics</div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="70"></div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience Timeline -->
+<section id="experience" class="fade-up">
+    <h2 class="section-title">Journey & Experience</h2>
+    <div class="glass-card" style="padding: 2rem;">
+        <div class="timeline">
+            <div class="timeline-item"><strong>Data Science Intern (Academic Project)</strong> — Emotional Impact Analysis <br> <span style="color:#9bb1d0;">Jan 2024 – June 2024</span><br>Data cleaning, regression & PowerBI dashboards, presented actionable health insights.</div>
+            <div class="timeline-item"><strong>Freelance Data Analyst</strong> — small-scale analytics & visualization <br><span style="color:#9bb1d0;">2023 – Present</span><br>Created dashboards for local businesses, insights on customer trends.</div>
+            <div class="timeline-item"><strong>Tech Team Lead (College AI Club)</strong> <br><span style="color:#9bb1d0;">2023 – Present</span><br>Organized workshops on ML & Data storytelling, mentored 25+ students.</div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects with modal popup -->
+<section id="projects" class="fade-up">
+    <h2 class="section-title">Signature Projects</h2>
+    <div class="project-grid">
+        <div class="project-card" data-modal="modal1">
+            <i class="fas fa-brain" style="font-size: 2rem; color:#5c9eff;"></i>
+            <h3>Emotional Suppression & Health Impact</h3>
+            <p>Data-driven insights linking emotional regulation with physical symptoms: fatigue, headaches, sleep disorders.</p>
+            <button class="btn-details" style="background:none; color: #93c5fd; margin-top:12px; cursor:pointer;">View Details →</button>
+        </div>
+        <div class="project-card" data-modal="modal2">
+            <i class="fas fa-chart-pie" style="font-size: 2rem;"></i>
+            <h3>Interactive Sales Analytics</h3>
+            <p>PowerBI dashboard that transforms raw retail data into executive KPIs and interactive filters.</p>
+            <button class="btn-details" style="background:none; color: #93c5fd; margin-top:12px; cursor:pointer;">Explore →</button>
+        </div>
+        <div class="project-card" data-modal="modal3">
+            <i class="fas fa-robot"></i>
+            <h3>GenAI Image Captioner</h3>
+            <p>Baseline generative AI model using transformers to generate captions from images (prototype).</p>
+            <button class="btn-details" style="background:none; color: #93c5fd; margin-top:12px; cursor:pointer;">Learn More →</button>
+        </div>
+    </div>
+</section>
+
+<!-- Education -->
+<section id="education" class="fade-up">
+    <h2 class="section-title">Academic Path</h2>
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <div class="glass-card" style="padding: 1.3rem;"><strong>🎓 B.E. CSE (2022–2026)</strong> – ATME College of Engineering, Mysore <br>CGPA: 7.5/10 | Coursework: Data Structures, DBMS, Statistics, ML</div>
+        <div class="glass-card" style="padding: 1.3rem;"><strong>📚 Pre-University (PUC) 2020–2022</strong> – Sadvidya Semi Residential PU College, Mysore <br>Percentage: 83% (Science Stream)</div>
+        <div class="glass-card" style="padding: 1.3rem;"><strong>🏆 SSLC (2019–2020)</strong> – Sadvidya High School, Mysore <br>Percentage: 91%</div>
+    </div>
+</section>
+
+<!-- Certifications -->
+<section id="certifications" class="fade-up">
+    <h2 class="section-title">Certifications</h2>
+    <div class="cert-grid">
+        <div class="cert-card"><i class="fab fa-java"></i> <strong>Programming in JAVA</strong> - NPTEL 2025</div>
+        <div class="cert-card"><i class="fab fa-python"></i> <strong>Python For Data Science</strong> - NPTEL 2024</div>
+        <div class="cert-card"><i class="fas fa-code"></i> <strong>Programming in C</strong> - NPTEL 2024</div>
+    </div>
+</section>
+
+<!-- Contact form (UI only) -->
+<section id="contact" class="fade-up">
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="glass-card" style="padding: 2rem; display: flex; flex-wrap: wrap; gap: 2rem;">
+        <div style="flex:1">
+            <form id="demoForm" class="contact-form">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <textarea rows="4" placeholder="Your message..."></textarea>
+                <button type="submit" class="btn btn-primary" style="width:100%">Send Message <i class="fas fa-paper-plane"></i></button>
+                <p style="font-size:0.8rem; margin-top:10px;">*Demo UI – recruiter reach out via email</p>
+            </form>
+        </div>
+        <div style="flex:1; text-align:center;">
+            <i class="fas fa-envelope-open-text" style="font-size:3rem; opacity:0.7;"></i>
+            <p>achyuthadmachchu@gmail.com</p>
+            <p>Mysore, Karnataka 570008</p>
+            <div>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Achyutha DM — Cinematic Data Portfolio. All insights driven by passion.</p>
+</footer>
+
+<!-- Modals structure -->
+<div id="modal1" class="modal"><div class="modal-content"><h3>Emotional Suppression & Health</h3><p>Collected public health datasets, applied correlation & regression techniques using Python (Pandas, Seaborn). Developed interactive PowerBI dashboards highlighting health risks like headaches & fatigue. Actionable insights presented.</p><button class="close-modal btn">Close</button></div></div>
+<div id="modal2" class="modal"><div class="modal-content"><h3>Sales Analytics Dashboard</h3><p>Built an interactive Power BI dashboard for sales trend forecasting, category performance, and real-time filter actions. Used MySQL for backend ETL.</p><button class="close-modal btn">Close</button></div></div>
+<div id="modal3" class="modal"><div class="modal-content"><h3>GenAI Image Captioner</h3><p>Leveraged pre-trained transformer models (BLIP) to generate captions from custom images, fine-tuned with small dataset — exploring generative AI frontiers.</p><button class="close-modal btn">Close</button></div></div>
+
+<script>
+    // Typewriter effect
+    const words = ["Data Analytics Engineer", "Machine Learning Enthusiast", "Python & Visualization Expert", "Storyteller with Data"];
+    let idx = 0, charIndex = 0, isDeleting = false;
+    const typewriterSpan = document.getElementById("typewriter");
+    function typeEffect() {
+        let current = words[idx];
+        if (isDeleting) {
+            typewriterSpan.innerText = current.substring(0, charIndex--);
+            if (charIndex < 0) { isDeleting = false; idx = (idx+1)%words.length; setTimeout(typeEffect, 400); return; }
+        } else {
+            typewriterSpan.innerText = current.substring(0, charIndex++);
+            if (charIndex > current.length) { isDeleting = true; setTimeout(typeEffect, 1500); return; }
+        }
+        setTimeout(typeEffect, isDeleting ? 60 : 100);
+    }
+    typeEffect();
+
+    // Scroll progress & active nav + intersection observer animations
+    window.addEventListener("scroll", () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById("scrollProgress").style.width = scrolled + "%";
+        
+        // back to top visibility
+        const backBtn = document.getElementById("backToTop");
+        if (winScroll > 400) backBtn.style.opacity = "1"; else backBtn.style.opacity = "0";
+        
+        // active nav section highlight
+        const sections = document.querySelectorAll("section");
+        let current = "";
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 120;
+            if (winScroll >= sectionTop) current = section.getAttribute("id");
+        });
+        document.querySelectorAll(".nav-link").forEach(link => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === `#${current}`) link.classList.add("active");
+        });
+    });
+    
+    // Intersection Observer for fade-up
+    const faders = document.querySelectorAll(".fade-up");
+    const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -30px 0px" };
+    const appearOnScroll = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("visible"); });
+    }, appearOptions);
+    faders.forEach(f => appearOnScroll.observe(f));
+    
+    // Animate skill bars when visible
+    const skillBars = document.querySelectorAll(".skill-bar-fill");
+    const skillsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const bar = entry.target;
+                const width = bar.getAttribute("data-width");
+                bar.style.width = width + "%";
+                skillsObserver.unobserve(bar);
+            }
+        });
+    }, { threshold: 0.4 });
+    skillBars.forEach(bar => skillsObserver.observe(bar));
+    
+    // Modal popups
+    const modals = document.querySelectorAll('.modal');
+    const projectCards = document.querySelectorAll('.project-card');
+    projectCards.forEach(card => {
+        card.addEventListener('click', (e) => {
+            const modalId = card.getAttribute('data-modal');
+            if(modalId) document.getElementById(modalId).style.display = 'flex';
+        });
+    });
+    document.querySelectorAll('.close-modal').forEach(btn => {
+        btn.addEventListener('click', () => {
+            modals.forEach(m => m.style.display = 'none');
+        });
+    });
+    window.onclick = (e) => { if(e.target.classList.contains('modal')) e.target.style.display = 'none'; };
+    
+    // Back to top button
+    document.getElementById("backToTop").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    
+    // contact form prevent default (UI only)
+    document.getElementById("demoForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert("✨ Thanks for reaching out! (Demo UI – Achyutha will connect via email)");
+    });
+    
+    // initial visibility for hero
+    document.querySelectorAll('.fade-up').forEach(el => { if(el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible'); });
+    // pre-trigger skills visible if needed
+    setTimeout(() => { skillBars.forEach(bar => { if(bar.getBoundingClientRect().top < window.innerHeight) bar.style.width = bar.getAttribute("data-width")+"%"; }); }, 300);
+</script>
+</body>
+</html>
